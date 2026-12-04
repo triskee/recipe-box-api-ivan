@@ -5,9 +5,10 @@ and it trusts everyone. There is no authentication and no authorization yet.
 That is the point: you will add both, lesson by lesson, in Units 2 and 3.
 """
 
-import sqlite3
+import sqlite3 
 
 from flask import Flask, g, jsonify, request
+from werkzeug.security import generate_password_hash
 
 DATABASE = "recipes.db"
 
@@ -127,6 +128,55 @@ def delete_recipe(recipe_id):
         return jsonify({"error": "recipe not found"}), 404
     return "", 204
 
+
+@app.post("/register")
+def register():
+    data = request.get_json(silent=True)
+
+    # Basic input validation
+    if not data:
+        return jsonify({"error": "JSON body is required"}), 400
+
+    username = data.get("username")
+    email = data.get("email")
+    password = data.get("password")
+
+    if not username or not email or not password:
+        return (
+            jsonify({"error": "username, email, and password are required"}),
+            400,
+        )
+
+    db = get_db()
+
+    password_hash = generate_password_hash(password)
+
+    try:
+        cur = db.execute(
+            """
+            INSERT INTO users (username, email, password_hash)
+            VALUES (?, ?, ?)
+            """,
+            (username, email, password_hash),
+        )
+        db.commit()
+    except sqlite3.IntegrityError:
+        # username or email violated UNIQUE constraint
+        return jsonify({"error": "username or email already in use"}), 409
+
+    # Fetch the new user to return safe fields
+    row = db.execute("SELECT id, username, email FROM users WHERE id = ?", (cur.lastrowid,)).fetchone()
+
+    return (
+        jsonify(
+            {
+                "id": row["id"],
+                "username": row["username"],
+                "email": row["email"],
+            }
+        ),
+        201,
+    )
 
 if __name__ == "__main__":
     app.run(debug=True)
