@@ -76,6 +76,8 @@ def create_recipe():
 
     try:
         claims = jwt.decode(token, JWT_SECRET, algorithms=["HS256"])
+    except jwt.ExpiredSignatureError:
+        return jsonify({"error": "token expired, please log in again"}), 401    
     except jwt.InvalidTokenError:
         return jsonify({"error": "invalid token"}), 401
 
@@ -117,6 +119,8 @@ def update_recipe(recipe_id):
 
     try:
         claims = jwt.decode(token, JWT_SECRET, algorithms=["HS256"])
+    except jwt.ExpiredSignatureError:
+        return jsonify({"error": "token expired, please log in again"}), 401
     except jwt.InvalidTokenError:
         return jsonify({"error": "invalid token"}), 401
 
@@ -163,6 +167,8 @@ def delete_recipe(recipe_id):
     try:
         print("JWT_SECRET in delete_recipe:", repr(JWT_SECRET))
         claims = jwt.decode(token, JWT_SECRET, algorithms=["HS256"])
+    except jwt.ExpiredSignatureError:
+        return jsonify({"error": "token expired, please log in again"}), 401
     except jwt.InvalidTokenError:
         return jsonify({"error": "invalid token"}), 401
 
@@ -203,7 +209,7 @@ def login():
     payload = {
         "sub": str(row["id"]),          # user id as string
         "username": row["username"],
-        "exp": datetime.now(timezone.utc) + timedelta(hours=1)
+        "exp": datetime.now(timezone.utc) + timedelta(seconds=40)
     }
 
     token = jwt.encode(payload, JWT_SECRET, algorithm="HS256")
