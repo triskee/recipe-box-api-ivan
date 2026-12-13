@@ -126,6 +126,7 @@ def update_recipe(recipe_id):
         return jsonify({"error": "invalid token"}), 401
 
     user_id = int(claims.get("sub"))  # authenticated identity available
+    role = claims.get("role", "user")  # default to 'user' if role claim is missing
 
     db = get_db()
 
@@ -138,7 +139,7 @@ def update_recipe(recipe_id):
     if recipe is None:
         return jsonify({"error": "recipe not found"}), 404
 
-    if recipe["owner_id"] != user_id:
+    if recipe["owner_id"] != user_id and role != "admin":
         return jsonify({"error": "forbidden: you do not own this recipe"}), 403
 
     # ✅ 2) Existing update logic (only runs if user is the owner)
@@ -192,6 +193,7 @@ def delete_recipe(recipe_id):
         return jsonify({"error": "invalid token"}), 401
 
     user_id = int(claims.get("sub"))
+    role = claims.get("role", "user")
 
     db = get_db()
     recipe = db.execute(
@@ -202,7 +204,7 @@ def delete_recipe(recipe_id):
     if recipe is None:
         return jsonify({"error": "recipe not found"}), 404
 
-    if recipe["owner_id"] != user_id:
+    if recipe["owner_id"] != user_id and role != "admin":
         return jsonify({"error": "forbidden: you do not own this recipe"}), 403
 
     db.execute("DELETE FROM recipes WHERE id = ?", (recipe_id,))
@@ -227,7 +229,7 @@ def login():
     db = get_db()
 
     row = db.execute(
-        "SELECT id, username, email, password_hash FROM users WHERE username = ?",
+        "SELECT id, username, email, password_hash, role FROM users WHERE username = ?",
         (username,),
     ).fetchone()
 
@@ -237,6 +239,7 @@ def login():
     payload = {
         "sub": str(row["id"]),          # user id as string
         "username": row["username"],
+        "role": row["role"],
         "exp": datetime.now(timezone.utc) + timedelta(hours=1)  # token expires in 1 hour
     }
 
@@ -246,6 +249,7 @@ def login():
         "id": row["id"],
         "username": row["username"],
         "email": row["email"],
+        "role": row["role"],
         "token": token
     }), 200
 
