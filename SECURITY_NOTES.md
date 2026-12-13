@@ -6,6 +6,3 @@
 - Anonymous `DELETE /recipes/1` returns `204 No Content`, allowing deletion of an existing recipe without any authentication.
 
 
-# test credentials
-
-
