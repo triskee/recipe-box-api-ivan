@@ -2,22 +2,23 @@
 
 # Create recipes
 curl -i -X POST http://localhost:5000/recipes \
-  -H "Authorization: Bearer UNKNOWN" \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwidXNlcm5hbWUiOiJhbGljZSIsInJvbGUiOiJ1c2VyIiwiZXhwIjoxNzk3MTkxNDM2fQ.jltYZdFmjKrbhjk5QoRXD8DUdG5ApfzUoVJSRh9pna8" \
   -H "Content-Type: application/json" \
-  -d '{"title": "Yummy, Creamy Chilli Pepper & serrano", "ingredients": "water,vinegar,beans,bacon, beef"}'
+  -d '{"title": "Roby salad", "ingredients": "Romaine Lettuce, bellpeppers, orange, and cilantro dressing"}'
 
 # PATCH/UPDATE
-curl -i -X PATCH http://localhost:5000/recipes/7 \
-  -H "Authorization: Bearer UNKNOWN" \
+curl -i -X PATCH http://localhost:5000/recipes/1 \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwidXNlcm5hbWUiOiJpdmFuIiwicm9sZSI6ImFkbWluIiwiZXhwIjoxNzk3MTkyMDc5fQ.igOh7NPVFrAW7b6-FgqiNqK9V6yfyLghoN8SWWiPPYw" \
   -H "Content-Type: application/json" \
-  -d '{"title": "Yummy, Creamy Serrano", "ingredients": "water,vinegar,beans,bacon, beef"}'  
+  -d '{"instructions": "boil water for about 30 minutes"}'  
 
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwidXNlcm5hbWUiOiJhbGljZSIsInJvbGUiOiJ1c2VyIiwiZXhwIjoxNzk3MTkxNDM2fQ.jltYZdFmjKrbhjk5QoRXD8DUdG5ApfzUoVJSRh9pna8
 
 # login
 curl -i \ -X POST http://localhost:5000/login \
   -H "Content-Type: application/json" \
   -d '{
-    "username": "bob",
+    "username": "ivan",
     "password": "test1234"
   }'
 
@@ -25,8 +26,8 @@ curl -i \ -X POST http://localhost:5000/login \
 curl -i -X POST http://localhost:5000/register \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "ivan@example.com",
-    "username": "ivan",
+    "email": "alice@example.com",
+    "username": "alice",
     "password": "test1234"
   }'
 
@@ -37,10 +38,8 @@ curl -i -X POST http://localhost:5000/register \
 
 
 # DELETE
-curl -i -X DELETE http://localhost:5000/recipes/7 \
-  -H "Authorization: Bearer UNKNOWN"
-
-
+curl -i -X DELETE http://localhost:5000/recipes/2 \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwidXNlcm5hbWUiOiJpdmFuIiwicm9sZSI6ImFkbWluIiwiZXhwIjoxNzk3MTkyMDc5fQ.igOh7NPVFrAW7b6-FgqiNqK9V6yfyLghoN8SWWiPPYw"
 
 In SQLite, promote a third user to admin, or turn one of these into admin:
 

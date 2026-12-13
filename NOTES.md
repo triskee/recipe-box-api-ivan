@@ -112,3 +112,11 @@ Owner, role user → allowed
 Non-owner, role user → 403 Forbidden
 Admin, role admin → allowed even without ownership
 Missing/invalid token → 401 Unauthorized
+
+***************************************************************
+********* Consolidating checks into middleware ***********
+
+Centralized token extraction + JWT validation in require_token
+Normalized identity/role once into g.user_id / g.role
+Kept ownership/admin checks in the routes
+Removed the duplicated auth blocks from POST, PATCH, DELETE
