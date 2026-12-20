@@ -92,21 +92,9 @@ def get_recipe(recipe_id):
 
 
 @app.post("/recipes")
+@require_token
 def create_recipe():
-    auth_header = request.headers.get("Authorization")
-    if not auth_header or not auth_header.startswith("Bearer "):
-        return jsonify({"error": "missing or invalid Authorization header"}), 401
-
-    token = auth_header.split(" ", 1)[1]
-
-    try:
-        claims = jwt.decode(token, JWT_SECRET, algorithms=["HS256"])
-    except jwt.ExpiredSignatureError:
-        return jsonify({"error": "token expired, please log in again"}), 401    
-    except jwt.InvalidTokenError:
-        return jsonify({"error": "invalid token"}), 401
-
-    user_id = claims.get("sub")  # authenticated identity available now
+    user_id = g.user_id  # Get the authenticated user's ID from the token
 
     # your existing recipe creation logic here
     data = request.get_json(silent=True)

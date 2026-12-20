@@ -4,13 +4,13 @@
 curl -i -X POST http://localhost:5000/recipes \
   -H "Authorization: Bearer UNKNOWN" \
   -H "Content-Type: application/json" \
-  -d '{"title": "Mole Negro", "ingredients": "Pollo desebrado, mole dona maria, caldo de pollo"}'
+  -d '{"title": "Mole Verde y Poblano", "ingredients": "Pollo desebrado, mole dona maria, caldo de pollo"}'
 
 # PATCH/UPDATE
 curl -i -X PATCH http://localhost:5000/recipes/1 \
   -H "Authorization: Bearer UNKNOWN" \
   -H "Content-Type: application/json" \
-  -d '{"instructions": "boil water for about 30 minutes"}'  
+  -d '{"instructions": "boil water for about 30 minutes, do not go over"}'  
 
 
 
@@ -18,7 +18,7 @@ curl -i -X PATCH http://localhost:5000/recipes/1 \
 curl -i \ -X POST http://localhost:5000/login \
   -H "Content-Type: application/json" \
   -d '{
-    "username": "bob",
+    "username": "ivan",
     "password": "test1234"
   }'
 
@@ -30,11 +30,6 @@ curl -i -X POST http://localhost:5000/register \
     "username": "alice",
     "password": "test1234"
   }'
-
-  curl -i -X PATCH http://localhost:5000/recipes/7 \
-  -H "Authorization: Bearer UNKNOWN" \
-  -H "Content-Type: application/json" \
-  -d '{"title": "Yummy, Creamy Chilli", "ingredients": "water,vinegar,beans,bacon, beef"}'
 
 
 # DELETE
