@@ -4,13 +4,13 @@
 curl -i -X POST http://localhost:5000/recipes \
   -H "Authorization: Bearer UNKNOWN" \
   -H "Content-Type: application/json" \
-  -d '{"title": "Mole Verde y Poblano", "ingredients": "Pollo desebrado, mole dona maria, caldo de pollo"}'
+  -d '{"title": "Ensalada Robys", "ingredients": "Pollo desebrado, Romaine lettuce, cilantro dressing with"}'
 
 # PATCH/UPDATE
 curl -i -X PATCH http://localhost:5000/recipes/1 \
   -H "Authorization: Bearer UNKNOWN" \
   -H "Content-Type: application/json" \
-  -d '{"instructions": "boil water for about 30 minutes, do not go over"}'  
+  -d '{"title": "Ensalada Robys y mas", "ingredients": "Pollo desebrado, Romaine lettuce, cilantro dressing with olive oil"}'  
 
 
 
