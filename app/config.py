@@ -1,15 +1,22 @@
+
+import os
+
+
 class Config:
     DEBUG = False
-    DATABASE = "recipes.db"  # default / production-style value
+    TESTING = False
+    DATABASE = os.getenv("DATABASE", "recipes.db")
+
 
 class DevelopmentConfig(Config):
-    DEBUG = True
-    DATABASE = "recipes-dev.db"
+    DEBUG = os.getenv("DEV_DEBUG", "true").lower() == "true"
+    DATABASE = os.getenv("DEV_DATABASE", "recipes-dev.db")
+
 
 class TestingConfig(Config):
-    DEBUG = False
-    DATABASE = "recipes-test.db"
+    TESTING = True
+    DATABASE = os.getenv("TEST_DATABASE", "recipes-test.db")
+
 
 class ProductionConfig(Config):
-    # inherits DEBUG = False from Config
-    DATABASE = "recipes.db"
+    DATABASE = os.getenv("PROD_DATABASE", "recipes.db")

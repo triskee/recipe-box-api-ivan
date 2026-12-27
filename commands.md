@@ -18,7 +18,7 @@ curl -i -X PATCH http://localhost:5000/recipes/1 \
 curl -i \ -X POST http://localhost:5000/login \
   -H "Content-Type: application/json" \
   -d '{
-    "username": "Aldo123",
+    "username": "Adriana1234",
     "password": "test1234"
   }'
 
@@ -26,8 +26,8 @@ curl -i \ -X POST http://localhost:5000/login \
 curl -i -X POST http://localhost:5000/register \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "aldo123@example.com",
-    "username": "Aldo123",
+    "email": "adriana1234@example.com",
+    "username": "Adriana1234",
     "password": "test1234"
   }'
 
@@ -36,9 +36,18 @@ curl -i -X POST http://localhost:5000/register \
 curl -i -X DELETE http://localhost:5000/recipes/2 \
   -H "Authorization: Bearer UNKNOWN"
 
+
+# GET
+curl -s http://127.0.0.1:5000/recipes \
+  -H "Authorization: Bearer $TOKEN"
+
+
+
+
 In SQLite, promote a third user to admin, or turn one of these into admin:
 
 sqlite3 recipes.db
 SELECT id, username, role FROM users;
 UPDATE users SET role = 'admin' WHERE username = 'adminuser';  -- or 'bob' if you prefer
 SELECT id, username, role FROM users;  
+

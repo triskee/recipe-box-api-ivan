@@ -19,10 +19,16 @@ from flask import g
 
 
 def create_app(config_name="default"):   
+    load_dotenv()
     app = Flask(__name__)
 
-    load_dotenv()
+    jwt_secret = os.getenv("JWT_SECRET")
+
+    if not jwt_secret or not jwt_secret.strip():
+        raise RuntimeError("JWT_SECRET is required but missing or empty")
     
+    app.config["JWT_SECRET"] = jwt_secret
+
     if config_name == "development":
         app.config.from_object(DevelopmentConfig)
     elif config_name == "testing":
