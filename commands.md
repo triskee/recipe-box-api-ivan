@@ -18,7 +18,7 @@ curl -i -X PATCH http://localhost:5000/recipes/1 \
 curl -i \ -X POST http://localhost:5000/login \
   -H "Content-Type: application/json" \
   -d '{
-    "username": "ivan",
+    "username": "Aldo123",
     "password": "test1234"
   }'
 
@@ -26,8 +26,8 @@ curl -i \ -X POST http://localhost:5000/login \
 curl -i -X POST http://localhost:5000/register \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "alice@example.com",
-    "username": "alice",
+    "email": "aldo123@example.com",
+    "username": "Aldo123",
     "password": "test1234"
   }'
 
